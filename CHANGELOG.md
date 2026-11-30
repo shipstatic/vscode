@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.17 (2026-11-30)
+
+- The extension is now called **Ship** in the Extensions view, after our CLI
+  and SDK. Search **Ship** or **ShipStatic** to find it.
+
 ## 1.0.16 (2026-11-30)
 
 - ShipStatic for VS Code has a new ID: `shipstatic.ship-vscode`. Find it by
