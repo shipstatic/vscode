@@ -1,8 +1,8 @@
 {
-  "name": "ship",
+  "name": "ship-vscode",
   "displayName": "ShipStatic",
   "description": "Deploy static websites, landing pages, and prototypes instantly from chat or the command palette. Free, no account needed.",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "publisher": "shipstatic",
   "icon": "icon.png",
   "license": "MIT",

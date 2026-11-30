@@ -209,10 +209,10 @@ tests/
 
 ## Publishing
 
-Published under the `shipstatic` publisher as `shipstatic.ship`:
+Published under the `shipstatic` publisher as `shipstatic.ship-vscode`:
 
-- **VS Code Marketplace:** https://marketplace.visualstudio.com/items?itemName=shipstatic.ship
-- **Open VSX:** https://open-vsx.org/extension/shipstatic/ship
+- **VS Code Marketplace:** https://marketplace.visualstudio.com/items?itemName=shipstatic.ship-vscode
+- **Open VSX:** https://open-vsx.org/extension/shipstatic/ship-vscode
 
 **Releases are TAG-driven**: pushing `development` publishes nothing; pushing a
 `v*` tag runs `release.yml`. `ci.yml` is the tests-only gate on both branches.

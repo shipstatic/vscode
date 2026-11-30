@@ -4,7 +4,7 @@ Deploy static websites, landing pages, and prototypes instantly from chat or the
 
 ## Try it in seconds, no account needed
 
-1. Install the extension: search **ShipStatic** in the Extensions view, or open Quick Open (`Cmd+P` / `Ctrl+P`) and run `ext install shipstatic.ship`.
+1. Install the extension: search **ShipStatic** in the Extensions view, or open Quick Open (`Cmd+P` / `Ctrl+P`) and run `ext install shipstatic.ship-vscode`.
 2. Ask your AI in agent mode: *"Publish this with ShipStatic."* Or run **ShipStatic: Deploy** from the command palette, or click the deploy button in the status bar, and pick the folder.
 
 You get back a link you can share right away, and a claim link. The site stays up for 3 days, and opening the claim link keeps it for good.

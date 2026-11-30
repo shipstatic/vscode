@@ -1,12 +1,18 @@
 # Changelog
 
+## 1.0.15 (2026-11-30)
+
+- ShipStatic for VS Code has a new ID: `shipstatic.ship-vscode`. Find it by
+  searching **ShipStatic** in the Extensions view, or run
+  `ext install shipstatic.ship-vscode`. If you have the older
+  `shipstatic.shipstatic` installed, install this one, then run
+  **ShipStatic: Set Token** again if you had saved a token. Your commands stay
+  the same.
+- The same contents as 1.0.14.
+
 ## 1.0.14 (2026-11-30)
 
-- ShipStatic for VS Code has a new ID: `shipstatic.ship`. Find it by
-  searching **ShipStatic** in the Extensions view, or run
-  `ext install shipstatic.ship`. If you have the older `shipstatic.shipstatic`
-  installed, install this one, then run **ShipStatic: Set Token** again if you
-  had saved a token. Your commands stay the same.
+- Published on Open VSX only, as `shipstatic.ship`.
 - Bundles `@shipstatic/mcp` 2.11.0 on `@shipstatic/ship` 3.12.1 and
   `@shipstatic/types` 3.20.0. When you cancel an upload in agent mode, it
   stops. The agent's upload takes a full folder path, Windows paths included.
