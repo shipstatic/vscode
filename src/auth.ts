@@ -9,33 +9,6 @@ import * as vscode from 'vscode';
  */
 const SECRET_KEY = 'shipstatic.token';
 
-/**
- * The 0.2.x key, read only by `migrateSecret`. The clean-break law governs API
- * surface — command ids, env vars, option names — not a credential the user
- * already stored: a rename they never asked for must not log them out.
- */
-const LEGACY_SECRET_KEY = 'shipstatic.apiKey';
-
-/**
- * Move a 0.2.x credential onto the one-slot key, once, on activation.
- *
- * Ordered ahead of every registration in `extension.ts` deliberately — the MCP
- * provider is queried eagerly the moment the extension is active, so a
- * migration racing it would hand VS Code an anonymous server while a perfectly
- * good credential sat under the old key.
- */
-export async function migrateSecret(context: vscode.ExtensionContext): Promise<void> {
-  const legacy = await context.secrets.get(LEGACY_SECRET_KEY);
-  if (legacy === undefined) return;
-
-  // A credential already in the new slot wins: the old key can only have been
-  // written by a version that predates it, so it is never the fresher of the two.
-  if ((await context.secrets.get(SECRET_KEY)) === undefined) {
-    await context.secrets.store(SECRET_KEY, legacy);
-  }
-  await context.secrets.delete(LEGACY_SECRET_KEY);
-}
-
 export async function getToken(context: vscode.ExtensionContext): Promise<string | undefined> {
   return context.secrets.get(SECRET_KEY);
 }

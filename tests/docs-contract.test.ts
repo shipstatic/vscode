@@ -28,8 +28,7 @@ describe('README', () => {
   it('names exactly the commands the manifest contributes', () => {
     // Every command the palette offers must be documented, and the listing must
     // not promise one the manifest does not register. BOLD is the marker, and
-    // it therefore belongs only to a live command — the upgrade note names the
-    // retired `Set API Key` in italics for exactly this reason.
+    // it therefore belongs only to a live command.
     const documented = [...README.matchAll(/\*\*(ShipStatic: [^*]+)\*\*/g)].map((m) => m[1]).sort();
     const contributed = manifest.contributes.commands.map((c) => c.title).sort();
 
@@ -84,5 +83,17 @@ describe('README', () => {
     expect(durations.length).toBeGreaterThan(0);
     for (const duration of durations) expect(duration).toBe(PUBLIC_EXPIRY);
     expect(README).not.toMatch(/\b\d+-(?:day|hour)/);
+  });
+
+  it('names the extension by the ID the manifest publishes', () => {
+    // A store addresses the extension as `publisher.name`, and the listing
+    // tells people to type it. A rename that leaves the README behind teaches
+    // an install line for an extension that is not there.
+    const ids = [...README.matchAll(/ext install ([\w.-]+)|itemName=([\w.-]+)/g)].map(
+      (m) => m[1] ?? m[2],
+    );
+
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) expect(id).toBe(`${manifest.publisher}.${manifest.name}`);
   });
 });

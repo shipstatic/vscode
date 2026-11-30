@@ -53,7 +53,8 @@ export default defineConfig({
        * validator returning `undefined` tells VS Code the input is VALID.
        *
        * The per-file floor keeps that gap where it is: `auth.ts` may not decay
-       * past the one arm, and no other file may borrow its allowance.
+       * past the one arm, and no other file may borrow its allowance. With
+       * four branches in the file, that one arm is 75.
        *
        * NOTE: thresholds catch coverage DECAY. They cannot catch a test that
        * asserts nothing; a tautology neither raises nor lowers coverage.
@@ -65,7 +66,7 @@ export default defineConfig({
         lines: 100,
         'src/auth.ts': {
           statements: 100,
-          branches: 87.5,
+          branches: 75,
           functions: 100,
           lines: 100,
         },

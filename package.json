@@ -1,8 +1,8 @@
 {
-  "name": "shipstatic",
+  "name": "ship",
   "displayName": "ShipStatic",
   "description": "Deploy static websites, landing pages, and prototypes instantly from chat or the command palette. Free, no account needed.",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "publisher": "shipstatic",
   "icon": "icon.png",
   "license": "MIT",

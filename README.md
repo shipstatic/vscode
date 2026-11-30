@@ -4,7 +4,7 @@ Deploy static websites, landing pages, and prototypes instantly from chat or the
 
 ## Try it in seconds, no account needed
 
-1. Install the extension: search **ShipStatic** in the Extensions view, or open Quick Open (`Cmd+P` / `Ctrl+P`) and run `ext install shipstatic.shipstatic`.
+1. Install the extension: search **ShipStatic** in the Extensions view, or open Quick Open (`Cmd+P` / `Ctrl+P`) and run `ext install shipstatic.ship`.
 2. Ask your AI in agent mode: *"Publish this with ShipStatic."* Or run **ShipStatic: Deploy** from the command palette, or click the deploy button in the status bar, and pick the folder.
 
 You get back a link you can share right away, and a claim link. The site stays up for 3 days, and opening the claim link keeps it for good.
@@ -41,14 +41,6 @@ The extension adds 15 ShipStatic tools to agent mode, with no MCP setup. They co
 | **ShipStatic: Deploy with Password** | The same, behind a password |
 | **ShipStatic: Set Token** | Store your credential securely in your OS keychain |
 | **ShipStatic: Account Info** | Check your email, plan, and usage |
-
-## Upgrading from 0.2.x
-
-Version 1.0 renamed one command and two tools, and moved your stored key over for you:
-
-- *ShipStatic: Set API Key* is now **ShipStatic: Set Token**. Rebind the command if you had a keybinding for it.
-- A key you already stored is migrated automatically the first time 1.0 activates. You do not need to enter it again.
-- The bundled MCP server's delete tools were renamed `deployments_delete` and `domains_delete` (from `*_remove`). A saved agent workflow naming the old tool needs updating.
 
 ## Requirements
 

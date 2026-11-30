@@ -189,8 +189,7 @@ export function createMockContext() {
     }),
     // `satisfies` here rather than on the context below: it checks the three
     // members against the real interface while leaving them `Mock`s, so tests
-    // keep `.mock.invocationCallOrder` — which is what proves the activation
-    // migration runs BEFORE the provider registration.
+    // can assert which secrets were read, stored or deleted.
   } satisfies SecretsSlice;
 
   const workspaceState = {

@@ -10,7 +10,7 @@ Claude Code instructions for the **ShipStatic VS Code Extension**.
 
 ```
 src/
-├── extension.ts      # activate/deactivate: migrates, then wires everything
+├── extension.ts      # activate/deactivate: wires everything
 ├── mcp.ts            # MCP server definition provider (the core feature)
 ├── auth.ts           # credential storage via VS Code SecretStorage
 ├── commands.ts       # Command palette: deploy, setToken, whoami
@@ -119,13 +119,6 @@ has no such feedback, which is why the child gets the scrub.
 provider. Forgetting it is silent: the agent keeps deploying anonymously after
 the user sets a token.
 
-**The 0.2.x secret is migrated, once, on activation.** `migrateSecret()` moves
-`shipstatic.apiKey` to `shipstatic.token` and deletes the old key, because a
-rename the user never asked for must not log them out. `activate` is **async
-for this reason only**: VS Code queries the provider as soon as the extension
-is active, and a migration racing that would hand the agent an anonymous
-server. `tests/extension.test.ts` fences the ordering by call order.
-
 ### SDK Wrapper: No Business Logic
 
 Commands delegate directly to `@shipstatic/ship` SDK methods: no HTTP calls,
@@ -168,10 +161,10 @@ pnpm package        # Build .vsix locally
 ```
 tests/
 ├── vscode.mock.ts          # the `vscode` module mock (alias in vitest.config.ts)
-├── auth.test.ts            # SecretStorage, the one-slot validator, the migration
+├── auth.test.ts            # SecretStorage, the one-slot validator
 ├── mcp.test.ts             # provider registration + resolve lifecycle + env block
 ├── commands.test.ts        # all 3 commands + SDK arg verification
-├── extension.test.ts       # activation wiring + the migration's ORDERING
+├── extension.test.ts       # activation wiring, and that it reads no secret
 ├── status-bar.test.ts      # item properties + disposal
 ├── bundle-integrity.test.ts # the build's bundle fences, watched FAILING
 ├── mcp-entry.test.ts       # fence: the BUILT bundle boots and is the pinned server
@@ -209,19 +202,17 @@ tests/
 | `mcp-entry.test.ts` | The bundle not being a working server, or not the pinned one, plus a stale `dist/` certifying itself: its freshness guard names `src/`, `esbuild.mjs` AND the lockfile, since a dependency bump without a rebuild is the same lie. |
 | `scripts/bundle-integrity.mjs` (on build) | Two silent classes: a SPLIT REALM (two copies of `@shipstatic/types`, `@shipstatic/ship`, the MCP SDK or `zod` in one bundle) and a GRAPH LEAK (the MCP SDK in the extension-host bundle at all). |
 | `pnpm test:host` | The contract with the EDITOR: the extension not loading, `activate()` throwing at the engines floor, a contributed command never registered. Nothing else loads the built `dist/extension.js`. |
-| `docs-contract.test.ts` | Drift between the Marketplace listing and the extension: a command title the manifest does not contribute, a tool count the bundled MCP does not serve, retired credential vocabulary, a duration that is not the derived expiry, a stated minimum that is not `engines`. |
-| `extension.test.ts` ordering assertion | The migration racing the provider registration ("my token stopped working in agent mode"). |
+| `docs-contract.test.ts` | Drift between the Marketplace listing and the extension: a command title the manifest does not contribute, a tool count the bundled MCP does not serve, retired credential vocabulary, a duration that is not the derived expiry, a stated minimum that is not `engines`, an install line or listing link that is not the manifest's `publisher.name`. |
 | `coverage.thresholds` | Coverage decay. 100 on statements/functions/lines; branches sits at 97 for one named arm (see `vitest.config.ts`). |
 
-**BOLD is the marker in the README** and belongs only to a live command; the
-upgrade note names the retired *Set API Key* in italics for that reason.
+**BOLD is the marker in the README** and belongs only to a live command.
 
 ## Publishing
 
-Published under the `shipstatic` publisher:
+Published under the `shipstatic` publisher as `shipstatic.ship`:
 
-- **VS Code Marketplace:** https://marketplace.visualstudio.com/items?itemName=shipstatic.shipstatic
-- **Open VSX:** https://open-vsx.org/extension/shipstatic/shipstatic
+- **VS Code Marketplace:** https://marketplace.visualstudio.com/items?itemName=shipstatic.ship
+- **Open VSX:** https://open-vsx.org/extension/shipstatic/ship
 
 **Releases are TAG-driven**: pushing `development` publishes nothing; pushing a
 `v*` tag runs `release.yml`. `ci.yml` is the tests-only gate on both branches.
