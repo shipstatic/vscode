@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.18 (2026-11-30)
+
+- The extension's page is titled **Ship by ShipStatic**, to match its name.
+
 ## 1.0.17 (2026-11-30)
 
 - The extension is now called **Ship** in the Extensions view, after our CLI

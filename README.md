@@ -1,4 +1,4 @@
-# ShipStatic for VS Code
+# Ship by ShipStatic
 
 Deploy static websites, landing pages, and prototypes instantly from chat or the command palette. Free, no account needed.
 
