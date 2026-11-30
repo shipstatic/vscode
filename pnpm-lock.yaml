@@ -15,14 +15,14 @@ importers:
         specifier: ^1.32.1
         version: 1.32.1(zod@4.4.3)
       '@shipstatic/mcp':
-        specifier: 2.12.0-beta.0
-        version: 2.12.0-beta.0
+        specifier: 2.12.0
+        version: 2.12.0
       '@shipstatic/ship':
-        specifier: 3.13.0-beta.1
-        version: 3.13.0-beta.1
+        specifier: 3.13.0
+        version: 3.13.0
       '@shipstatic/types':
-        specifier: 3.21.0-beta.1
-        version: 3.21.0-beta.1
+        specifier: 3.21.0
+        version: 3.21.0
       '@types/node':
         specifier: ^20.19.43
         version: 20.19.43
@@ -814,18 +814,18 @@ packages:
     resolution: {integrity: sha512-Nqc90v4lWCXyakD6xNyNACBJNJ0tNCwj2WNk/7ivyacYHxiITVgmLUFXTBOeCdy79iz6HtN9Y31uw/jbLrdOAg==}
     engines: {node: '>=20.0.0'}
 
-  '@shipstatic/mcp@2.12.0-beta.0':
-    resolution: {integrity: sha512-aCd0RlCTllK/E8kIhx97YHASWr3pkRqNtcZS/95Ye7iWq8oIxmhzi+r8ZGSxwTIorftq8dnmm+z3br/avO7vWA==}
+  '@shipstatic/mcp@2.12.0':
+    resolution: {integrity: sha512-B6L2BTYyVl5imGr0IzbD9KI/fopxi+ZVQ6UPREo5g7WYOuLDNRQndP+aDMyI/MErJH3pp9vazkb3dUtqwj4UAw==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
-  '@shipstatic/ship@3.13.0-beta.1':
-    resolution: {integrity: sha512-yGoqN6f4LbmkpA+yWsv9LTMwcNGHlDPNh+elSTzKxjMohtSz6V6u7lr1zgvUDKp9CKejxvVUf36B6fMcSEEVng==}
+  '@shipstatic/ship@3.13.0':
+    resolution: {integrity: sha512-8b7Xv/f65cHpZa31IEjFh9yqnuP/47eGfllys2iCigfA/UCHhiIF02FTFSjVWVgHcMzuxhxIex6lTlHYOQgxLw==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
-  '@shipstatic/types@3.21.0-beta.1':
-    resolution: {integrity: sha512-s+X8avuvzrYWBvy51MpdDmHnalyPOV10BQAlj4JJM4qJQWSg8eAEnPvwbVLsfPzGZIYDKOv4XMyMl7B2aM6opQ==}
+  '@shipstatic/types@3.21.0':
+    resolution: {integrity: sha512-IfZARKPy1hoQcekusXrIO584A5RQj1FLEK5efDc6qPzRPeaGgqLJGIiR4voK4IFK/TpNsqHVzY0454sbONQU5g==}
     engines: {node: '>=20.19.0'}
 
   '@sindresorhus/merge-streams@2.3.0':
@@ -3086,23 +3086,23 @@ snapshots:
 
   '@secretlint/types@10.2.2': {}
 
-  '@shipstatic/mcp@2.12.0-beta.0':
+  '@shipstatic/mcp@2.12.0':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.1(zod@4.4.3)
-      '@shipstatic/ship': 3.13.0-beta.1
-      '@shipstatic/types': 3.21.0-beta.1
+      '@shipstatic/ship': 3.13.0
+      '@shipstatic/types': 3.21.0
       zod: 4.4.3
     transitivePeerDependencies:
       - '@cfworker/json-schema'
       - supports-color
 
-  '@shipstatic/ship@3.13.0-beta.1':
+  '@shipstatic/ship@3.13.0':
     dependencies:
       junk: 4.0.1
       spark-md5: 3.0.2
       zod: 4.4.3
 
-  '@shipstatic/types@3.21.0-beta.1':
+  '@shipstatic/types@3.21.0':
     dependencies:
       zod: 4.4.3
 
