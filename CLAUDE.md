@@ -2,7 +2,7 @@
 
 Claude Code instructions for the **ShipStatic VS Code Extension**.
 
-**shipstatic** is a VS Code extension that registers the ShipStatic MCP server as a VS Code MCP provider, so all 15 tools are available in agent mode. It also provides deploy, whoami and token commands. Published to the VS Code Marketplace and Open VSX. **Maturity:** v1.0.x, MCP provider plus basic commands.
+**Ship** (`shipstatic.ship-vscode`) is a VS Code extension that registers the ShipStatic MCP server as a VS Code MCP provider, so all 15 tools are available in agent mode. It also provides deploy, whoami and token commands. Published to the VS Code Marketplace and Open VSX. **Maturity:** v1.0.x, MCP provider plus basic commands.
 
 **The version says which platform it speaks to.** The 1.x extension speaks the current 3.x platform through its exact pins of `@shipstatic/ship`, `@shipstatic/types` and `@shipstatic/mcp`. A major here is a break for this extension's own users: a command id (user-visible through keybindings), the credential vocabulary, or a bundled tool name.
 
