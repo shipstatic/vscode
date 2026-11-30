@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.19 (unreleased)
+
+- Upload your HTML and get a link to share: the commands are now
+  **ShipStatic: Upload** and **ShipStatic: Upload with Password**, and the
+  messages talk about uploading and your link. Keybindings keep working: the
+  command ids are unchanged.
+- Bundles `@shipstatic/mcp` 2.12.0, whose upload tool is titled **Upload HTML**.
+
 ## 1.0.18 (2026-11-30)
 
 - The extension's page is titled **Ship by ShipStatic**, to match its name.

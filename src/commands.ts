@@ -89,7 +89,7 @@ interface FolderItem extends vscode.QuickPickItem {
 async function pickFolder(context: vscode.ExtensionContext): Promise<string | undefined> {
   const folders = vscode.workspace.workspaceFolders;
   if (!folders?.length) {
-    vscode.window.showErrorMessage('Open a folder to deploy.');
+    vscode.window.showErrorMessage('Open a folder to upload.');
     return undefined;
   }
 
@@ -107,7 +107,7 @@ async function pickFolder(context: vscode.ExtensionContext): Promise<string | un
   // folder can be renamed or cleaned between sessions and a stale default
   // would fail the deploy instead of the pick.
   const remembered = context.workspaceState.get<string>(LAST_DEPLOY_PATH);
-  if (remembered) offer(remembered, remembered, 'Last deployed');
+  if (remembered) offer(remembered, remembered, 'Last uploaded');
 
   for (const folder of folders) {
     const root = folder.uri.fsPath;
@@ -121,8 +121,8 @@ async function pickFolder(context: vscode.ExtensionContext): Promise<string | un
   items.push({ label: 'Browse…', description: 'Pick another folder' });
 
   const picked = await vscode.window.showQuickPick(items, {
-    title: 'Deploy to ShipStatic',
-    placeHolder: 'Select the folder to deploy',
+    title: 'Upload to ShipStatic',
+    placeHolder: 'Select the folder to upload',
   });
   if (!picked) return undefined;
   if (picked.path) return picked.path;
@@ -132,8 +132,8 @@ async function pickFolder(context: vscode.ExtensionContext): Promise<string | un
     canSelectFiles: false,
     canSelectMany: false,
     defaultUri: folders[0].uri,
-    openLabel: 'Deploy',
-    title: 'Select directory to deploy',
+    openLabel: 'Upload',
+    title: 'Select the folder to upload',
   });
   return uri?.[0]?.fsPath;
 }
@@ -164,7 +164,7 @@ async function deploy(context: vscode.ExtensionContext, withPassword: boolean) {
     // account per request, answering with a claim URL.
     const ship = new Ship({ token });
     const result = await vscode.window.withProgress(
-      { location: vscode.ProgressLocation.Notification, title: 'Deploying to ShipStatic...' },
+      { location: vscode.ProgressLocation.Notification, title: 'Uploading to ShipStatic...' },
       () =>
         ship.deployments.upload(path, {
           via: 'vsc',
@@ -185,7 +185,7 @@ async function deploy(context: vscode.ExtensionContext, withPassword: boolean) {
     // deploy card and the CLI say it about the same deployment.
     const remaining = result.expires ? formatTimeRemaining(result.expires) : null;
     const action = await vscode.window.showInformationMessage(
-      remaining ? `Deployed to ${url}. Expires in ${remaining}.` : `Deployed to ${url}`,
+      remaining ? `Published at ${url}. The link works for ${remaining}.` : `Published at ${url}`,
       ...actions,
     );
 
@@ -193,7 +193,7 @@ async function deploy(context: vscode.ExtensionContext, withPassword: boolean) {
     if (action === 'Copy URL') vscode.env.clipboard.writeText(url);
     if (action === SET_TOKEN) await promptForToken(context);
   } catch (error) {
-    await report(context, error, 'Deployment failed');
+    await report(context, error, 'Upload failed');
   }
 }
 

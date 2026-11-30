@@ -17,7 +17,7 @@ describe('status-bar', () => {
     createStatusBarItem(ctx);
 
     expect(_statusBarItem.text).toBe('$(cloud-upload) ShipStatic');
-    expect(_statusBarItem.tooltip).toBe('Deploy to ShipStatic');
+    expect(_statusBarItem.tooltip).toBe('Upload to ShipStatic');
     expect(_statusBarItem.command).toBe('shipstatic.deploy');
   });
 

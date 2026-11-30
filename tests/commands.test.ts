@@ -177,7 +177,7 @@ describe('commands', () => {
       await handlers.get('shipstatic.deploy')!();
 
       const items = window.showQuickPick.mock.calls[0][0];
-      expect(items[0]).toMatchObject({ label: '/test/dist', description: 'Last deployed' });
+      expect(items[0]).toMatchObject({ label: '/test/dist', description: 'Last uploaded' });
       // …and it is not offered a second time further down as build output.
       expect(items.filter((i: { path?: string }) => i.path === '/test/dist')).toHaveLength(1);
     });
@@ -260,7 +260,7 @@ describe('commands', () => {
       expect(MockShip).toHaveBeenCalledWith({ token: TEST_API_KEY });
       expect(upload).toHaveBeenCalledWith('/test/dist', { via: 'vsc' });
       expect(window.showInformationMessage).toHaveBeenCalledWith(
-        'Deployed to https://happy-cat-abc1234.shipstatic.com',
+        'Published at https://happy-cat-abc1234.shipstatic.com',
         'Open in Browser',
         'Copy URL',
       );
@@ -329,7 +329,7 @@ describe('commands', () => {
       // one through `POST /tokens/agent`, which the 2.x API deleted.
       expect(MockShip).toHaveBeenCalledWith({ token: undefined });
       expect(window.showInformationMessage).toHaveBeenCalledWith(
-        'Deployed to https://happy-cat-abc1234.shipstatic.com. Expires in 3 days.',
+        'Published at https://happy-cat-abc1234.shipstatic.com. The link works for 3 days.',
         'Open in Browser',
         'Copy URL',
         'Set Token',
@@ -349,7 +349,7 @@ describe('commands', () => {
       await handlers.get('shipstatic.deploy')!();
 
       expect(window.showInformationMessage).toHaveBeenCalledWith(
-        'Deployed to https://happy-cat-abc1234.shipstatic.com. Expires in 24 hours.',
+        'Published at https://happy-cat-abc1234.shipstatic.com. The link works for 24 hours.',
         'Open in Browser',
         'Copy URL',
         'Set Token',
@@ -410,7 +410,7 @@ describe('commands', () => {
 
       await handlers.get('shipstatic.deploy')!();
 
-      expect(window.showErrorMessage).toHaveBeenCalledWith('ShipStatic: Deployment failed');
+      expect(window.showErrorMessage).toHaveBeenCalledWith('ShipStatic: Upload failed');
     });
   });
 

@@ -1,17 +1,17 @@
 # Ship by ShipStatic
 
-Deploy static websites, landing pages, and prototypes instantly from chat or the command palette. Free, no account needed.
+Upload your HTML from chat or the command palette and get a link to share. Free, no account needed.
 
 ## Try it in seconds, no account needed
 
 1. Install the extension: search **ShipStatic** in the Extensions view, or open Quick Open (`Cmd+P` / `Ctrl+P`) and run `ext install shipstatic.ship-vscode`.
-2. Ask your AI in agent mode: *"Publish this with ShipStatic."* Or run **ShipStatic: Deploy** from the command palette, or click the deploy button in the status bar, and pick the folder.
+2. Ask your AI in agent mode: *"Publish this with ShipStatic."* Or run **ShipStatic: Upload** from the command palette, or click the upload button in the status bar, and pick the folder.
 
-You get back a link you can share right away, and a claim link. The site stays up for 3 days, and opening the claim link keeps it for good.
+You get back a link you can share right away, and a claim link. The link works for 3 days, and opening the claim link keeps it for good.
 
-Want it private? Run **ShipStatic: Deploy with Password**, or ask for *"ShipStatic's built-in password protection"*. Visitors have to type the password (6–128 characters) before they see anything, on the site's link and on any custom domain pointing at it. Plain **Deploy** never asks, so the usual path stays a single pick.
+Want it private? Run **ShipStatic: Upload with Password**, or ask for *"ShipStatic's built-in password protection"*. Visitors have to type the password (6–128 characters) before they see anything, on the site's link and on any custom domain pointing at it. Plain **Upload** never asks, so the usual path stays a single pick.
 
-**Deploy** offers the folder you published last, then any build output it finds (`dist`, `build`, `out`, `public`, `_site`), so publishing again is a single keypress.
+**Upload** offers the folder you published last, then any build output it finds (`dist`, `build`, `out`, `public`, `_site`), so publishing again is a single keypress.
 
 ## Keep your sites with a free account
 
@@ -37,8 +37,8 @@ The extension adds 15 ShipStatic tools to agent mode, with no MCP setup. They co
 
 | Command | Description |
 |---------|-------------|
-| **ShipStatic: Deploy** | Pick a folder, get a live link |
-| **ShipStatic: Deploy with Password** | The same, behind a password |
+| **ShipStatic: Upload** | Pick a folder, get a live link |
+| **ShipStatic: Upload with Password** | The same, behind a password |
 | **ShipStatic: Set Token** | Store your credential securely in your OS keychain |
 | **ShipStatic: Account Info** | Check your email, plan, and usage |
 

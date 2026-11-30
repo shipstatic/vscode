@@ -1,8 +1,8 @@
 {
   "name": "ship-vscode",
   "displayName": "Ship",
-  "description": "Deploy static websites, landing pages, and prototypes instantly from chat or the command palette. Free, no account needed.",
-  "version": "1.0.18",
+  "description": "Upload your HTML from chat or the command palette and get a link to share. Free, no account needed.",
+  "version": "1.0.19",
   "publisher": "shipstatic",
   "icon": "icon.png",
   "license": "MIT",
@@ -28,14 +28,18 @@
   ],
   "keywords": [
     "shipstatic",
-    "deploy",
+    "html",
+    "html-hosting",
+    "upload-html",
+    "share-html",
     "hosting",
+    "website",
+    "deploy",
+    "static-site",
+    "static-hosting",
     "mcp",
     "mcp-server",
     "model-context-protocol",
-    "website",
-    "static-site",
-    "static-hosting",
     "web-hosting",
     "vibe-coding",
     "ai",
@@ -44,11 +48,11 @@
   "capabilities": {
     "virtualWorkspaces": {
       "supported": false,
-      "description": "Deploying reads files from disk."
+      "description": "Uploading reads files from disk."
     },
     "untrustedWorkspaces": {
       "supported": false,
-      "description": "Deploying publishes the selected folder's contents to a public URL."
+      "description": "Uploading publishes the selected folder's contents at a public link."
     }
   },
   "activationEvents": [
@@ -69,11 +73,11 @@
       },
       {
         "command": "shipstatic.deploy",
-        "title": "ShipStatic: Deploy"
+        "title": "ShipStatic: Upload"
       },
       {
         "command": "shipstatic.deployWithPassword",
-        "title": "ShipStatic: Deploy with Password"
+        "title": "ShipStatic: Upload with Password"
       },
       {
         "command": "shipstatic.whoami",
@@ -98,9 +102,9 @@
   "devDependencies": {
     "@biomejs/biome": "2.5.5",
     "@modelcontextprotocol/sdk": "^1.32.1",
-    "@shipstatic/mcp": "2.11.0",
-    "@shipstatic/ship": "3.12.1",
-    "@shipstatic/types": "3.20.0",
+    "@shipstatic/mcp": "2.12.0-beta.0",
+    "@shipstatic/ship": "3.13.0-beta.1",
+    "@shipstatic/types": "3.21.0-beta.1",
     "@types/node": "^20.19.43",
     "@types/vscode": "1.101.0",
     "@vitest/coverage-v8": "4.1.10",
