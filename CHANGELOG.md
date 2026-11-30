@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.15 (2026-11-30)
+## 1.0.16 (2026-11-30)
 
 - ShipStatic for VS Code has a new ID: `shipstatic.ship-vscode`. Find it by
   searching **ShipStatic** in the Extensions view, or run
@@ -9,6 +9,10 @@
   **ShipStatic: Set Token** again if you had saved a token. Your commands stay
   the same.
 - The same contents as 1.0.14.
+
+## 1.0.15 (2026-11-30)
+
+- Published on Open VSX only, as `shipstatic.ship-vscode`.
 
 ## 1.0.14 (2026-11-30)
 
