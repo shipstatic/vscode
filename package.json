@@ -73,11 +73,11 @@
       },
       {
         "command": "shipstatic.deploy",
-        "title": "ShipStatic: Upload"
+        "title": "ShipStatic: Upload Deployment"
       },
       {
         "command": "shipstatic.deployWithPassword",
-        "title": "ShipStatic: Upload with Password"
+        "title": "ShipStatic: Upload Deployment with Password"
       },
       {
         "command": "shipstatic.whoami",
