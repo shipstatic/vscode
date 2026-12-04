@@ -15,8 +15,8 @@ importers:
         specifier: ^1.32.1
         version: 1.32.1(zod@4.4.3)
       '@shipstatic/mcp':
-        specifier: 2.12.2
-        version: 2.12.2
+        specifier: 2.12.3
+        version: 2.12.3
       '@shipstatic/ship':
         specifier: 3.14.0
         version: 3.14.0
@@ -814,8 +814,8 @@ packages:
     resolution: {integrity: sha512-Nqc90v4lWCXyakD6xNyNACBJNJ0tNCwj2WNk/7ivyacYHxiITVgmLUFXTBOeCdy79iz6HtN9Y31uw/jbLrdOAg==}
     engines: {node: '>=20.0.0'}
 
-  '@shipstatic/mcp@2.12.2':
-    resolution: {integrity: sha512-JWdH6Q3SZuao79uJafZIne5HJef57aY3cEt9R/ks0lVST/uD7wLOQRCOBRsDOM5Im0JMdknIhIZAmhu4HTRtSg==}
+  '@shipstatic/mcp@2.12.3':
+    resolution: {integrity: sha512-MDlzIDN6E6uKRBICe3WFZDhVAQTFK92jlRZDAMGVxF8nZVzIgmKNzudErLEzWyJPjJM8odWpvQJ1t4fNpmu9Hw==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
@@ -3086,7 +3086,7 @@ snapshots:
 
   '@secretlint/types@10.2.2': {}
 
-  '@shipstatic/mcp@2.12.2':
+  '@shipstatic/mcp@2.12.3':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.1(zod@4.4.3)
       '@shipstatic/ship': 3.14.0
