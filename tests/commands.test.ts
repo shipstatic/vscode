@@ -250,7 +250,7 @@ describe('commands', () => {
     it('deploys the picked folder and shows the URL', async () => {
       await ctx.secrets.store(KEY, TEST_API_KEY);
       chooseFolder('dist');
-      window.showInformationMessage.mockResolvedValueOnce('Copy URL');
+      window.showInformationMessage.mockResolvedValueOnce('Copy link');
       const upload = vi.fn().mockResolvedValue(DEPLOYED);
       MockShip.mockImplementationOnce(shipReturning({ deployments: { upload } }));
 
@@ -262,7 +262,7 @@ describe('commands', () => {
       expect(window.showInformationMessage).toHaveBeenCalledWith(
         'Published at https://happy-cat-abc1234.shipstatic.com',
         'Open in Browser',
-        'Copy URL',
+        'Copy link',
       );
       expect(env.clipboard.writeText).toHaveBeenCalledWith(DEPLOYED.url);
     });
@@ -331,7 +331,7 @@ describe('commands', () => {
       expect(window.showInformationMessage).toHaveBeenCalledWith(
         'Published at https://happy-cat-abc1234.shipstatic.com. The link works for 3 days.',
         'Open in Browser',
-        'Copy URL',
+        'Copy link',
         'Set Token',
       );
     });
@@ -351,7 +351,7 @@ describe('commands', () => {
       expect(window.showInformationMessage).toHaveBeenCalledWith(
         'Published at https://happy-cat-abc1234.shipstatic.com. The link works for 24 hours.',
         'Open in Browser',
-        'Copy URL',
+        'Copy link',
         'Set Token',
       );
     });

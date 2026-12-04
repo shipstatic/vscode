@@ -177,7 +177,7 @@ async function deploy(context: vscode.ExtensionContext, withPassword: boolean) {
     await context.workspaceState.update(LAST_DEPLOY_PATH, path);
 
     const url = result.url;
-    const actions: string[] = ['Open in Browser', 'Copy URL'];
+    const actions: string[] = ['Open in Browser', 'Copy link'];
     if (result.claim) actions.push(SET_TOKEN);
 
     // Gated on the deadline itself rather than on the claim, and read the
@@ -190,7 +190,7 @@ async function deploy(context: vscode.ExtensionContext, withPassword: boolean) {
     );
 
     if (action === 'Open in Browser') vscode.env.openExternal(vscode.Uri.parse(url));
-    if (action === 'Copy URL') vscode.env.clipboard.writeText(url);
+    if (action === 'Copy link') vscode.env.clipboard.writeText(url);
     if (action === SET_TOKEN) await promptForToken(context);
   } catch (error) {
     await report(context, error, 'Upload failed');

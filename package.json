@@ -2,7 +2,7 @@
   "name": "ship-vscode",
   "displayName": "Ship",
   "description": "Upload your HTML from chat or the command palette and get a link to share. Free, no account needed.",
-  "version": "1.0.19",
+  "version": "1.0.20",
   "publisher": "shipstatic",
   "icon": "icon.png",
   "license": "MIT",

@@ -1,6 +1,10 @@
 # Changelog
 
-## 1.0.19 (unreleased)
+## 1.0.20 (unreleased)
+
+- After an upload, the button that copies your link says **Copy link**.
+
+## 1.0.19 (2026-12-04)
 
 - Upload your HTML and get a link to share: the commands are now
   **ShipStatic: Upload Deployment** and **ShipStatic: Upload Deployment with
