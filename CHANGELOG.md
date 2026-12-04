@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.20 (unreleased)
+## 1.0.20 (2026-12-04)
 
 - After an upload, the button that copies your link says **Copy link**.
 
