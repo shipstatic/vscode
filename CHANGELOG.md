@@ -1,10 +1,11 @@
 # Changelog
 
-## 1.0.21 (unreleased)
+## 1.0.21 (2026-12-10)
 
 - After an upload with no token, the message names the day your link works
   until ("The link works until 13 December"). The day is the same wherever
   you are.
+- Bundles `@shipstatic/mcp` 2.13.0.
 
 ## 1.0.20 (2026-12-04)
 
