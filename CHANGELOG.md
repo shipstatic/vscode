@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.21 (unreleased)
+
+- After an upload with no token, the message names the day your link works
+  until ("The link works until 13 December"). The day is the same wherever
+  you are.
+
 ## 1.0.20 (2026-12-04)
 
 - After an upload, the button that copies your link says **Copy link**.

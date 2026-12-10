@@ -1,12 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import Ship from '@shipstatic/ship';
-import {
-  ErrorType,
-  formatTimeRemaining,
-  isShipError,
-  PASSWORD_CONSTRAINTS,
-} from '@shipstatic/types';
+import { ErrorType, formatLastDay, isShipError, PASSWORD_CONSTRAINTS } from '@shipstatic/types';
 import * as vscode from 'vscode';
 import { getToken, setToken } from './auth';
 import { onDidChangeMcpServers } from './mcp';
@@ -21,9 +16,8 @@ import { onDidChangeMcpServers } from './mcp';
  * This file once carried its own derivation of the same expression, which is
  * two statements of one sentence in two repos.
  *
- * The deploy notification no longer quotes it (2026-09-17): it states the time
- * the deployment it just made has LEFT, the way every surface reads a
- * deadline. Re-exported for `tests/docs-contract.test.ts`, which holds the
+ * The deploy notification does not quote it: it names the last day of the
+ * deployment it just made, the way every surface reads a public lease. Re-exported for `tests/docs-contract.test.ts`, which holds the
  * published listing's policy sentence to the vocabulary's value.
  */
 export { PUBLIC_EXPIRY } from '@shipstatic/mcp';
@@ -180,12 +174,12 @@ async function deploy(context: vscode.ExtensionContext, withPassword: boolean) {
     const actions: string[] = ['Open in Browser', 'Copy link'];
     if (result.claim) actions.push(SET_TOKEN);
 
-    // Gated on the deadline itself rather than on the claim, and read the
-    // platform's one way (`formatTimeRemaining`): the time left, as the
-    // deploy card and the CLI say it about the same deployment.
-    const remaining = result.expires ? formatTimeRemaining(result.expires) : null;
+    // A deployment that can be claimed is up through one day, the same for
+    // every reader, read the platform's one way (`formatLastDay`): the day
+    // the deploy card and the CLI name for the same deployment.
+    const lastDay = result.claim && result.expires ? formatLastDay(result.expires) : null;
     const action = await vscode.window.showInformationMessage(
-      remaining ? `Published at ${url}. The link works for ${remaining}.` : `Published at ${url}`,
+      lastDay ? `Published at ${url}. The link works until ${lastDay}.` : `Published at ${url}`,
       ...actions,
     );
 

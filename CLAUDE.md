@@ -130,11 +130,13 @@ public-account identity, answering with a claim URL and an expiry.
 Deployment tracking uses `via: 'vsc'`, a member of `DeploymentVia` in
 `@shipstatic/types`, so the compiler holds it.
 
-**Durations are quoted, never authored.** The palette's expiry phrase is
+**Durations are quoted, never authored.** The listing's expiry phrase is
 `PUBLIC_EXPIRY` from `@shipstatic/mcp`'s vocabulary, itself derived from
 `PUBLIC_DEPLOYMENT_TTL_SECONDS` in `@shipstatic/types`. `tests/docs-contract.test.ts`
 holds the README to the same phrase, so a TTL change cannot leave a sentence
-behind on the Marketplace.
+behind on the Marketplace. The deploy notification names the deployment's
+last day ("The link works until 13 December"), read from the response's
+`expires` by `formatLastDay` in `@shipstatic/types`.
 
 Importing from the mcp package into the EXTENSION-HOST bundle is safe for one
 reason: the package's `sideEffects` field marks everything but its executable

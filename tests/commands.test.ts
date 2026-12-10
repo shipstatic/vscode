@@ -64,11 +64,12 @@ const DEPLOYED = {
   deployment: 'happy-cat-abc1234.shipstatic.com',
   url: 'https://happy-cat-abc1234.shipstatic.com',
 };
-const NOW = 1_800_000_000;
 const CLAIMABLE = {
   ...DEPLOYED,
-  created: NOW,
-  expires: NOW + 3 * 86_400,
+  created: 1_796_893_200,
+  // A public lease as the API stamps it: 12:00 UTC on 14 December 2026, the
+  // moment 13 December has ended everywhere on Earth.
+  expires: 1_797_249_600,
   claim: 'https://my.shipstatic.com/claim/abc123',
 };
 
@@ -315,7 +316,6 @@ describe('commands', () => {
     });
 
     it('deploys anonymously with no token and shows the claim expiry', async () => {
-      vi.useFakeTimers({ now: (NOW + 1) * 1000, toFake: ['Date'] });
       chooseFolder('dist');
       window.showInformationMessage.mockResolvedValueOnce(undefined);
       MockShip.mockImplementationOnce(
@@ -329,17 +329,17 @@ describe('commands', () => {
       // one through `POST /tokens/agent`, which the 2.x API deleted.
       expect(MockShip).toHaveBeenCalledWith({ token: undefined });
       expect(window.showInformationMessage).toHaveBeenCalledWith(
-        'Published at https://happy-cat-abc1234.shipstatic.com. The link works for 3 days.',
+        'Published at https://happy-cat-abc1234.shipstatic.com. The link works until 13 December.',
         'Open in Browser',
         'Copy link',
         'Set Token',
       );
     });
 
-    it('states the time the deployment has left, not the anonymous lifetime', async () => {
-      // A lease two days into its three: the old notification quoted the
-      // tier's fixed "3 days" whatever the deployment said.
-      vi.useFakeTimers({ now: (NOW + 2 * 86_400) * 1000, toFake: ['Date'] });
+    it('names the same day whenever the notification is shown', async () => {
+      // The day is the lease's, not the clock's: late on the 13th it is still
+      // the 13th.
+      vi.useFakeTimers({ now: Date.parse('2026-12-13T23:00:00Z'), toFake: ['Date'] });
       chooseFolder('dist');
       window.showInformationMessage.mockResolvedValueOnce(undefined);
       MockShip.mockImplementationOnce(
@@ -349,7 +349,7 @@ describe('commands', () => {
       await handlers.get('shipstatic.deploy')!();
 
       expect(window.showInformationMessage).toHaveBeenCalledWith(
-        'Published at https://happy-cat-abc1234.shipstatic.com. The link works for 24 hours.',
+        'Published at https://happy-cat-abc1234.shipstatic.com. The link works until 13 December.',
         'Open in Browser',
         'Copy link',
         'Set Token',
