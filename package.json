@@ -2,7 +2,7 @@
   "name": "ship-vscode",
   "displayName": "Ship",
   "description": "Upload your HTML from chat or the command palette and get a link to share. Free, no account needed.",
-  "version": "1.0.21",
+  "version": "1.0.22",
   "publisher": "shipstatic",
   "icon": "icon.png",
   "license": "MIT",
@@ -102,7 +102,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.5.5",
     "@modelcontextprotocol/server": "^2.5.0",
-    "@shipstatic/mcp": "3.0.0-beta.3",
+    "@shipstatic/mcp": "3.0.0",
     "@shipstatic/ship": "3.15.0",
     "@shipstatic/types": "3.23.0",
     "@types/node": "^20.19.43",
