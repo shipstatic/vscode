@@ -102,8 +102,14 @@ describe('single-copy fence', () => {
     expect(roots.get('zod')).toEqual(new Set([`${STORE}/a@1/node_modules/pkg/node_modules/zod`]));
   });
 
-  it('fences the MCP SDK — the realm `server.connect(transport)` depends on', () => {
-    expect(SINGLE_COPY).toContain('@modelcontextprotocol/sdk');
+  it('fences the MCP SDK: the realm `serveStdio` and the built server share', () => {
+    expect(SINGLE_COPY).toEqual([
+      '@shipstatic/types',
+      '@shipstatic/ship',
+      '@modelcontextprotocol/server',
+      '@modelcontextprotocol/core',
+      'zod',
+    ]);
   });
 });
 
@@ -117,21 +123,31 @@ describe('absence fence', () => {
     expect(() => assertAbsent('bundle', metafile, ABSENT_FROM_EXTENSION)).not.toThrow();
   });
 
-  it('fires when a forbidden package appears at all — one copy is already the leak', () => {
-    // Unlike the single-copy fence, ANY presence is the failure: the extension
-    // host has no server to run, so the first byte of SDK is a graph leak.
-    const metafile = metafileOf(
-      `${STORE}/@modelcontextprotocol+sdk@1.30.0/node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js`,
-    );
-
-    expect(() => assertAbsent('dist/extension.js', metafile, ABSENT_FROM_EXTENSION)).toThrow(
-      /@modelcontextprotocol\/sdk/,
-    );
+  it('names both SDK packages, the server and the protocol under it', () => {
+    expect(ABSENT_FROM_EXTENSION).toEqual([
+      '@modelcontextprotocol/server',
+      '@modelcontextprotocol/core',
+    ]);
   });
+
+  it.each(['server', 'core'])(
+    'fires when @modelcontextprotocol/%s appears at all: one copy is already the leak',
+    (name) => {
+      // Unlike the single-copy fence, ANY presence is the failure: the extension
+      // host has no server to run, so the first byte of SDK is a graph leak.
+      const metafile = metafileOf(
+        `${STORE}/@modelcontextprotocol+${name}@2.5.0/node_modules/@modelcontextprotocol/${name}/dist/index.mjs`,
+      );
+
+      expect(() => assertAbsent('dist/extension.js', metafile, ABSENT_FROM_EXTENSION)).toThrow(
+        `@modelcontextprotocol/${name}`,
+      );
+    },
+  );
 
   it('names the usual cause, so the fix is obvious', () => {
     const metafile = metafileOf(
-      `${STORE}/@modelcontextprotocol+sdk@1.30.0/node_modules/@modelcontextprotocol/sdk/dist/esm/types.js`,
+      `${STORE}/@modelcontextprotocol+core@2.5.0/node_modules/@modelcontextprotocol/core/dist/index.mjs`,
     );
 
     expect(() => assertAbsent('dist/extension.js', metafile, ABSENT_FROM_EXTENSION)).toThrow(

@@ -39,10 +39,8 @@ const extensionConfig = {
 
 // 2. MCP server entry point (runs as a separate child process).
 //
-// Both entry points are OUR source. This one composes `@shipstatic/mcp`'s
-// exported `createServer` with a stdio transport — see `src/mcp-entry.ts` for
-// why that is a rewrite rather than a refactor. Two onLoad plugins used to live
-// here, patching the mcp's compiled output with regexes; they are gone, and
+// Both entry points are OUR source. This one hands `@shipstatic/mcp`'s
+// exported `createServer` to the SDK's `serveStdio` (`src/mcp-entry.ts`), so
 // nothing in this file knows anything about that package's internal layout.
 const mcpConfig = {
   ...shared,

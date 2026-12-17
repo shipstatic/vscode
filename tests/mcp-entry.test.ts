@@ -11,21 +11,17 @@ import manifest from '../package.json';
 /**
  * @file Fence: THE BUNDLE BOOTS, and it is the server we pinned.
  *
- * This is the one test that runs `dist/mcp-server.js` — the artifact VS Code
- * actually spawns — and it exists because the failure it catches is silent by
- * construction. Until 1.0.0 the build reached into `@shipstatic/mcp`'s compiled
- * output with regexes: one stripped a shebang, one rewrote a version line
- * inside `dist/server.js`. A regex that stops matching does not fail the build.
- * It ships. The 1.x library split moved the runnable entry from `main` to `bin`
- * and turned the version into a parameter, so a naive pin bump would have
- * produced a green build and a `.vsix` whose MCP server starts and does nothing.
+ * This is the one test that runs `dist/mcp-server.js`, the artifact VS Code
+ * actually spawns, because the failure it catches is silent by construction:
+ * a bundle can build green and carry a server that starts and does nothing.
  *
- * The assertions pin each half of that story: the process comes up and
- * completes an `initialize`; it identifies as the pinned package rather than as
- * whatever a failed substitution left behind; and it serves the whole catalogue
- * rather than an empty one. No network is involved — `initialize` and
- * `tools/list` are answered entirely in process, and the catalogue is static by
- * design (identity decides what SUCCEEDS, not what EXISTS).
+ * The assertions pin each half: the process comes up and answers both
+ * protocol revisions' opening (`initialize`, and 2026-07-28's
+ * `server/discover`); it identifies as the pinned package rather than as
+ * whatever a failed substitution left behind; and it serves the whole
+ * catalogue rather than an empty one. No network is involved: the openings
+ * and `tools/list` are answered entirely in process, and the catalogue is
+ * static by design (identity decides what SUCCEEDS, not what EXISTS).
  *
  * Recorded artifact-tier note: this file consumes production code in BUILT
  * form, so it executes `dist/`, not `src/`. That IS its subject.
@@ -233,6 +229,32 @@ describe('the bundled MCP server', () => {
 
     expect(result.isError).toBe(true);
     expect(result.content[0].text).toContain(`Pass an absolute path, like "${example}".`);
+  });
+});
+
+describe('the bundled MCP server, in the 2026-07-28 revision', () => {
+  let client: StdioClient;
+
+  beforeAll(() => {
+    assertFreshBundle();
+    client = new StdioClient();
+  });
+
+  afterAll(() => client?.kill());
+
+  it('names the revision at discovery, and serves the same catalogue', async () => {
+    // The connection's first message picks the revision; every request of this
+    // one carries the envelope in `_meta` instead of an `initialize` handshake.
+    const _meta = {
+      'io.modelcontextprotocol/protocolVersion': '2026-07-28',
+      'io.modelcontextprotocol/clientInfo': { name: 'vscode-bundle-fence', version: '1' },
+      'io.modelcontextprotocol/clientCapabilities': {},
+    };
+    const discovered = (await client.send('server/discover', { _meta })).result;
+    expect(discovered.supportedVersions).toEqual(['2026-07-28']);
+
+    const { result } = await client.send('tools/list', { _meta });
+    expect(result.tools.map((t: any) => t.name).sort()).toEqual([...CATALOGUE].sort());
   });
 });
 

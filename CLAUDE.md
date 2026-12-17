@@ -35,8 +35,9 @@ esbuild (build time)
 
 Read this before touching `esbuild.mjs`.
 
-`@shipstatic/mcp` exports `createServer`, and `src/mcp-entry.ts` composes it
-with a `StdioServerTransport`. esbuild bundles a static import graph: no bin
+`@shipstatic/mcp` exports `createServer`, and `src/mcp-entry.ts` hands it to
+the MCP SDK's `serveStdio`, where the connection's first message picks the
+protocol revision (2025 or 2026-07-28). esbuild bundles a static import graph: no bin
 resolution, no shebang, no regex over another package's build output.
 `serverInfo.version` is the pin's by construction, substituted by an esbuild
 `define` read from `@shipstatic/mcp/package.json` at build time.
@@ -57,13 +58,13 @@ would refuse every `C:\` path. `tests/mcp-entry.test.ts` holds the refusal's
 example to this machine's system.
 
 **A `startStdio` export absorbing the transport is refused.** The MCP SDK's
-`server/stdio.js` imports `node:process`, so the package's library entry
+`stdio` entry imports `node:process`, so the package's library entry
 cannot export it without putting a Node builtin in the graph the hosted
 transport loads; the mcp repo's `CLAUDE.md` owns the refusal.
 
-**`@modelcontextprotocol/sdk` is a direct devDependency, at the same range
-the mcp declares**, so pnpm resolves ONE copy and `server.connect()` never
-receives a transport from another realm. `isShipError` is STRUCTURAL rather
+**`@modelcontextprotocol/server` is a direct devDependency, at the same range
+the mcp declares**, so pnpm resolves ONE copy and `serveStdio` never connects
+a server built in another realm. `isShipError` is STRUCTURAL rather
 than `instanceof`, so a split realm degrades quietly instead of throwing:
 `scripts/bundle-integrity.mjs` fences it on every build (it lives in
 `scripts/` so `tests/bundle-integrity.test.ts` can watch it FAIL), and
@@ -201,8 +202,8 @@ tests/
 
 | Fence | Catches |
 |---|---|
-| `mcp-entry.test.ts` | The bundle not being a working server, or not the pinned one, plus a stale `dist/` certifying itself: its freshness guard names `src/`, `esbuild.mjs` AND the lockfile, since a dependency bump without a rebuild is the same lie. |
-| `scripts/bundle-integrity.mjs` (on build) | Two silent classes: a SPLIT REALM (two copies of `@shipstatic/types`, `@shipstatic/ship`, the MCP SDK or `zod` in one bundle) and a GRAPH LEAK (the MCP SDK in the extension-host bundle at all). |
+| `mcp-entry.test.ts` | The bundle not being a working server in either protocol revision, or not the pinned one, plus a stale `dist/` certifying itself: its freshness guard names `src/`, `esbuild.mjs` AND the lockfile, since a dependency bump without a rebuild is the same lie. |
+| `scripts/bundle-integrity.mjs` (on build) | Two silent classes: a SPLIT REALM (two copies of `@shipstatic/types`, `@shipstatic/ship`, the MCP SDK's `server` or `core`, or `zod` in one bundle) and a GRAPH LEAK (either SDK package in the extension-host bundle at all). |
 | `pnpm test:host` | The contract with the EDITOR: the extension not loading, `activate()` throwing at the engines floor, a contributed command never registered. Nothing else loads the built `dist/extension.js`. |
 | `docs-contract.test.ts` | Drift between the Marketplace listing and the extension: a command title the manifest does not contribute, a tool count the bundled MCP does not serve, retired credential vocabulary, a duration that is not the derived expiry, a stated minimum that is not `engines`, an install line or listing link that is not the manifest's `publisher.name`. |
 | `coverage.thresholds` | Coverage decay. 100 on statements/functions/lines; branches sits at 97 for one named arm (see `vitest.config.ts`). |

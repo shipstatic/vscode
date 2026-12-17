@@ -1,10 +1,10 @@
 /**
- * Bundle integrity — the checks `esbuild.mjs` runs on every build, from the
+ * Bundle integrity: the checks `esbuild.mjs` runs on every build, from the
  * build's own metafile. Two assertions, two failure classes:
  *
- *   - `assertSingleCopy` — a fenced package resolving TWICE inside one bundle
+ *   - `assertSingleCopy`: a fenced package resolving TWICE inside one bundle
  *     (a split realm; silent by construction).
- *   - `assertAbsent` — a package appearing in a bundle that must not carry it
+ *   - `assertAbsent`: a package appearing in a bundle that must not carry it
  *     at all (a graph leak; silent by size alone).
  *
  * Its own module rather than a closure inside the bundler config so the
@@ -25,12 +25,12 @@
  *   - `@shipstatic/ship` carries `ShipError`. `isShipError` is deliberately
  *     STRUCTURAL rather than `instanceof`, so a split realm degrades subtly
  *     instead of failing loudly — which is exactly why a fence beats noticing.
- *   - `@modelcontextprotocol/sdk` is the reason the extension may declare it
- *     directly at all: `server.connect(transport)` must receive a transport
- *     from the same realm as the server `@shipstatic/mcp` built.
- *   - `zod` backs the tool schemas, and the SDK peer-resolves it. Measured
- *     2026-08-06: one copy (4.4.3) shared by both, so it is fenced with the
- *     others rather than recorded as a tolerated duplicate.
+ *   - `@modelcontextprotocol/server` is the reason the extension declares it
+ *     directly at all: `serveStdio` connects the `McpServer` that
+ *     `@shipstatic/mcp` built, so both must come from one copy. `core`, which
+ *     `server` depends on exactly, carries the protocol both of them speak.
+ *   - `zod` backs the tool schemas, and the SDK resolves it too: one copy,
+ *     shared by both.
  *
  * The property is otherwise held by three repos' exact pins agreeing, by hand.
  * `web/www` learned the same lesson from duplicate React through
@@ -40,7 +40,8 @@
 export const SINGLE_COPY = [
   '@shipstatic/types',
   '@shipstatic/ship',
-  '@modelcontextprotocol/sdk',
+  '@modelcontextprotocol/server',
+  '@modelcontextprotocol/core',
   'zod',
 ];
 
@@ -105,7 +106,7 @@ export function assertSingleCopy(label, metafile) {
  * measured before the field existed, the host bundle silently grew +142KB of
  * SDK it could never call.
  */
-export const ABSENT_FROM_EXTENSION = ['@modelcontextprotocol/sdk'];
+export const ABSENT_FROM_EXTENSION = ['@modelcontextprotocol/server', '@modelcontextprotocol/core'];
 
 /** @throws when a package that must be absent appears in the bundle at all. */
 export function assertAbsent(label, metafile, names) {
