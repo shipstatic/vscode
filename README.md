@@ -52,7 +52,7 @@ The extension adds 15 ShipStatic tools to agent mode, with no MCP setup. They co
 |---------|----------|
 | **[MCP](https://mcp.shipstatic.com)** | Drop `https://mcp.shipstatic.com` into any MCP client |
 | **[ChatGPT](https://chatgpt.com/plugins/shipstatic)** | Add it from its page in ChatGPT |
-| **[Claude](https://claude.ai/directory/connectors/shipstatic)** | Connect it from its page in Claude |
+| **[Claude](https://claude.ai/directory/connectors/shipstatic)** | Add it from its page in Claude |
 | **[CLI and SDK](https://github.com/shipstatic/ship)** | `npx @shipstatic/ship ./dist` |
 | **[Plugin](https://github.com/shipstatic/plugin)** | Install it in Cursor, Claude Code, Codex or Gemini CLI |
 | **[OpenCode](https://github.com/shipstatic/opencode)** | `opencode plugin add opencode-shipstatic` |
