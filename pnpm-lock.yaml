@@ -15,14 +15,14 @@ importers:
         specifier: ^2.5.0
         version: 2.5.0
       '@shipstatic/mcp':
-        specifier: 3.0.0
-        version: 3.0.0
+        specifier: 3.0.1
+        version: 3.0.1
       '@shipstatic/ship':
-        specifier: 3.15.0
-        version: 3.15.0
+        specifier: 3.15.1
+        version: 3.15.1
       '@shipstatic/types':
-        specifier: 3.23.0
-        version: 3.23.0
+        specifier: 3.25.0
+        version: 3.25.0
       '@types/node':
         specifier: ^20.19.43
         version: 20.19.43
@@ -810,18 +810,18 @@ packages:
     resolution: {integrity: sha512-Nqc90v4lWCXyakD6xNyNACBJNJ0tNCwj2WNk/7ivyacYHxiITVgmLUFXTBOeCdy79iz6HtN9Y31uw/jbLrdOAg==}
     engines: {node: '>=20.0.0'}
 
-  '@shipstatic/mcp@3.0.0':
-    resolution: {integrity: sha512-r1LwVz90u/UBCamRqxAJOdgNkXtVA8ktJ5jFxwKg5XZIBf4fQew7UmajjG5Tm9pJ0c//Up6RqmBc1qU2rAOzHw==}
+  '@shipstatic/mcp@3.0.1':
+    resolution: {integrity: sha512-Zo78UREVqZm9v00cHozEQ3V+d99A78ob+BBSK0VfcD6JZxYymgHRw0Rk06w6lPR6imowebPXJgCS+nRPDgHN/g==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
-  '@shipstatic/ship@3.15.0':
-    resolution: {integrity: sha512-76488eQUbbLPrNg15g1KoUUDXsFGCvSD1Yr8rgME+zU9lJij7nLh1D23DuASfclwtiKUo2PFrkcn+GtfBf8xSg==}
+  '@shipstatic/ship@3.15.1':
+    resolution: {integrity: sha512-4VrsItSJkwRKykVSxLdYDAj7ReRUKdiXydhAPU7GqGK2ejRO6/5oygryzaorye02GvP5JKJwk6c+qgPtbSF4ug==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
-  '@shipstatic/types@3.23.0':
-    resolution: {integrity: sha512-nt91w1mcNm6ms3q2rmrzAJw7MN9TvDG4mIfDK+MPAw8uA6DXKXlgteE2vsGPY6XlJuLoNeQf5g43WFsUK27ktg==}
+  '@shipstatic/types@3.25.0':
+    resolution: {integrity: sha512-0PglAd0V5v0LvGl8duGNXPHnbUYRwzK6MyBCeudjh7dAxMZTb0enGtc0QYYvucCjVOepOTGV7InHN/jC7NRSbA==}
     engines: {node: '>=20.19.0'}
 
   '@sindresorhus/merge-streams@2.3.0':
@@ -2860,20 +2860,20 @@ snapshots:
 
   '@secretlint/types@10.2.2': {}
 
-  '@shipstatic/mcp@3.0.0':
+  '@shipstatic/mcp@3.0.1':
     dependencies:
       '@modelcontextprotocol/server': 2.5.0
-      '@shipstatic/ship': 3.15.0
-      '@shipstatic/types': 3.23.0
+      '@shipstatic/ship': 3.15.1
+      '@shipstatic/types': 3.25.0
       zod: 4.4.3
 
-  '@shipstatic/ship@3.15.0':
+  '@shipstatic/ship@3.15.1':
     dependencies:
       junk: 4.0.1
       spark-md5: 3.0.2
       zod: 4.4.3
 
-  '@shipstatic/types@3.23.0':
+  '@shipstatic/types@3.25.0':
     dependencies:
       zod: 4.4.3
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.23 (2026-12-23)
+
+- After an upload with no token, the message names the day with its month
+  first ("The link works until December 13").
+- Bundles `@shipstatic/mcp` 3.0.1.
+
 ## 1.0.22 (2026-12-17)
 
 - The built-in MCP server speaks the newest MCP version (2026-07-28) as well

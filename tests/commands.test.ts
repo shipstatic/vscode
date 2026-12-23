@@ -329,7 +329,7 @@ describe('commands', () => {
       // one through `POST /tokens/agent`, which the 2.x API deleted.
       expect(MockShip).toHaveBeenCalledWith({ token: undefined });
       expect(window.showInformationMessage).toHaveBeenCalledWith(
-        'Published at https://happy-cat-abc1234.shipstatic.com. The link works until 13 December.',
+        'Published at https://happy-cat-abc1234.shipstatic.com. The link works until December 13.',
         'Open in Browser',
         'Copy link',
         'Set Token',
@@ -349,7 +349,7 @@ describe('commands', () => {
       await handlers.get('shipstatic.deploy')!();
 
       expect(window.showInformationMessage).toHaveBeenCalledWith(
-        'Published at https://happy-cat-abc1234.shipstatic.com. The link works until 13 December.',
+        'Published at https://happy-cat-abc1234.shipstatic.com. The link works until December 13.',
         'Open in Browser',
         'Copy link',
         'Set Token',
